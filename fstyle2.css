@@ -182,6 +182,11 @@ body > .full {
   border-left: 2px solid var(--rule);
 }
 
+/* button that opens a note on narrow screens (notes.js) */
+.note-toggle {
+  display: none;
+}
+
 /* narrow screens: the margin moves into the text column */
 @media screen and (max-width: 1156px) {
   .sidenote,
@@ -205,6 +210,54 @@ body > .full {
   }
   body > .full {
     width: auto;
+  }
+
+  /* notes are closed until their button is tapped */
+  .toggled:not(.open) {
+    display: none;
+  }
+  .note-toggle {
+    display: inline;
+    margin: -8px -4px;   /* larger area to tap, same line height */
+    padding: 8px 6px;
+    border: none;
+    background: none;
+    font: inherit;
+    line-height: 1;
+    color: var(--link);
+    cursor: pointer;
+  }
+  .note-toggle::before {
+    content: "\2295";    /* circled plus */
+  }
+  .note-toggle[aria-expanded="true"]::before {
+    content: "\2296";    /* circled minus */
+  }
+
+  /* wide equations and tables scroll inside their own box, so that they
+     do not make the whole page wider than the screen */
+  body .MJXc-display {   /* "body" so that this wins over MathJax's own style */
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.5em 0;    /* room for tall symbols, which would be cut off */
+    margin: 0.5em 0;
+  }
+  table {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+/* phones: smaller tables, with less padding (the posts set it inline) */
+@media screen and (max-width: 480px) {
+  table {
+    font-size: 0.85em;
+  }
+  th, td {
+    padding-left: 7px !important;
+    padding-right: 7px !important;
   }
 }
 
